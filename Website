@@ -1,0 +1,257 @@
+import React from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { CheckCircle, ShoppingBag, Rocket, Sparkles, ArrowRight, Star, Shield } from "lucide-react";
+
+// --- Quick customization: edit this config to make it yours ---
+const BRAND = {
+  name: "BudgetNBargain",
+  tagline: "Smart deals. Zero fluff.",
+  cta: "Shop Top Picks",
+  secondaryCta: "Join Newsletter",
+  heroImage:
+    "https://images.unsplash.com/photo-1557821552-17105176677c?q=80&w=1600&auto=format&fit=crop",
+  logoEmoji: "💸",
+};
+
+const FEATURES = [
+  {
+    title: "Verified Value",
+    icon: <CheckCircle className="h-5 w-5" aria-hidden />,
+    text: "Hand‑picked bargains with real savings—no clickbait.",
+  },
+  {
+    title: "Curated Categories",
+    icon: <ShoppingBag className="h-5 w-5" aria-hidden />,
+    text: "Outdoor, smart‑home, fitness, and more—organized for speed.",
+  },
+  {
+    title: "Fast Updates",
+    icon: <Rocket className="h-5 w-5" aria-hidden />,
+    text: "Deals rotate daily so you’re never late to the party.",
+  },
+];
+
+const PRODUCTS = [
+  {
+    id: 1,
+    title: "YETI Rambler Tumbler 30oz",
+    price: "$24.99",
+    tag: "Hot deal",
+    img: "https://images.unsplash.com/photo-1519682337058-a94d519337bc?q=80&w=1200&auto=format&fit=crop",
+    url: "#",
+  },
+  {
+    id: 2,
+    title: "LEGO Starfighter Set",
+    price: "$39.95",
+    tag: "Trending",
+    img: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?q=80&w=1200&auto=format&fit=crop",
+    url: "#",
+  },
+  {
+    id: 3,
+    title: "Portable Power Bank 20k mAh",
+    price: "$18.49",
+    tag: "Under $20",
+    img: "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?q=80&w=1200&auto=format&fit=crop",
+    url: "#",
+  },
+  {
+    id: 4,
+    title: "Camping Hammock + Straps",
+    price: "$21.00",
+    tag: "Outdoor",
+    img: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop",
+    url: "#",
+  },
+];
+
+const FAQS = [
+  {
+    q: "Do you earn affiliate commissions?",
+    a: "Sometimes, yes. Using our links supports the site at no extra cost to you.",
+  },
+  {
+    q: "How often do you update deals?",
+    a: "We refresh picks daily and add flash deals when they’re actually good.",
+  },
+  {
+    q: "Can I submit a deal?",
+    a: "Absolutely—send it through the contact form below and we’ll review.",
+  },
+];
+
+export default function Site() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-white to-slate-50 text-slate-900">
+      {/* Navbar */}
+      <header className="sticky top-0 z-40 w-full backdrop-blur supports-[backdrop-filter]:bg-white/60 border-b border-slate-100">
+        <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-2 font-semibold">
+            <span className="text-2xl">{BRAND.logoEmoji}</span>
+            <span className="text-lg">{BRAND.name}</span>
+            <Badge variant="secondary" className="ml-2 hidden sm:inline-flex">New</Badge>
+          </div>
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#deals" className="hover:opacity-80">Deals</a>
+            <a href="#features" className="hover:opacity-80">Why Us</a>
+            <a href="#testimonials" className="hover:opacity-80">Reviews</a>
+            <a href="#faq" className="hover:opacity-80">FAQ</a>
+          </nav>
+          <div className="flex items-center gap-3">
+            <Button className="hidden sm:inline-flex">{BRAND.secondaryCta}</Button>
+            <Button variant="secondary" className="md:hidden">Menu</Button>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="relative">
+        <div className="mx-auto max-w-6xl px-4 py-16 grid md:grid-cols-2 gap-8 items-center">
+          <div className="space-y-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-3 py-1 text-xs">
+              <Sparkles className="h-4 w-4" aria-hidden />
+              <span>Curated daily—no junk deals</span>
+            </div>
+            <h1 className="text-4xl md:text-5xl font-extrabold leading-tight">
+              Find legit <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-fuchsia-600">bargains</span> in seconds
+            </h1>
+            <p className="text-slate-600 max-w-prose">
+              {BRAND.tagline} Compare prices faster, skip the hype, and lock in real savings on gear you’ll actually use.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Button size="lg" className="h-11">
+                {BRAND.cta}
+                <ArrowRight className="h-4 w-4 ml-2" aria-hidden />
+              </Button>
+              <div className="flex items-center text-sm text-slate-500 gap-2">
+                <Shield className="h-4 w-4" />
+                No spam. Unsubscribe anytime.
+              </div>
+            </div>
+          </div>
+          <div className="relative">
+            <img src={BRAND.heroImage} alt="Shopping desk with laptop and coffee" className="rounded-3xl shadow-2xl w-full object-cover" />
+          </div>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section id="features" className="mx-auto max-w-6xl px-4 py-12">
+        <div className="grid md:grid-cols-3 gap-6">
+          {FEATURES.map((f, i) => (
+            <Card key={i} className="rounded-2xl">
+              <CardHeader>
+                <div className="flex items-center gap-2">
+                  {f.icon}
+                  <CardTitle className="text-base">{f.title}</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent className="text-sm text-slate-600">{f.text}</CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Deals grid */}
+      <section id="deals" className="mx-auto max-w-6xl px-4 py-8">
+        <div className="flex items-end justify-between mb-4">
+          <h2 className="text-2xl font-bold">Today’s Picks</h2>
+          <div className="w-64 hidden sm:block">
+            <Input placeholder="Search deals…" />
+          </div>
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {PRODUCTS.map((p) => (
+            <Card key={p.id} className="rounded-2xl overflow-hidden">
+              <img src={p.img} alt={p.title} className="h-40 w-full object-cover" />
+              <CardHeader className="pb-2">
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-base leading-snug pr-2">{p.title}</CardTitle>
+                  <Badge variant="secondary">{p.tag}</Badge>
+                </div>
+              </CardHeader>
+              <CardContent className="pt-0">
+                <p className="text-lg font-semibold">{p.price}</p>
+              </CardContent>
+              <CardFooter>
+                <Button asChild className="w-full">
+                  <a href={p.url} target="_blank" rel="noreferrer">View Deal</a>
+                </Button>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Social proof */}
+      <section id="testimonials" className="mx-auto max-w-6xl px-4 py-16">
+        <div className="grid md:grid-cols-3 gap-6">
+          {[1, 2, 3].map((i) => (
+            <Card key={i} className="rounded-2xl">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Star className="h-4 w-4" /> Verified Reviewer
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm text-slate-600">
+                “Found a legit price on a power bank. No fuss—just the link I needed.”
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Newsletter */}
+      <section className="mx-auto max-w-6xl px-4 pb-16">
+        <div className="rounded-3xl border border-slate-200 p-6 md:p-10 bg-white shadow-sm">
+          <div className="grid md:grid-cols-2 gap-6 items-center">
+            <div>
+              <h3 className="text-xl md:text-2xl font-bold mb-2">Stay in the loop</h3>
+              <p className="text-slate-600 text-sm">We email only when there’s something worth opening.</p>
+            </div>
+            <form className="flex gap-3">
+              <Input type="email" placeholder="you@example.com" className="h-11" />
+              <Button type="submit" className="h-11">Subscribe</Button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="mx-auto max-w-6xl px-4 pb-20">
+        <h3 className="text-2xl font-bold mb-6">FAQ</h3>
+        <div className="grid md:grid-cols-2 gap-6">
+          {FAQS.map((f, i) => (
+            <Card key={i} className="rounded-2xl">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base">{f.q}</CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm text-slate-600">{f.a}</CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-slate-200">
+        <div className="mx-auto max-w-6xl px-4 py-10 text-sm text-slate-500 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <span className="text-xl">{BRAND.logoEmoji}</span>
+            <span>{BRAND.name}</span>
+          </div>
+          <div className="flex items-center gap-6">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Contact</a>
+          </div>
+          <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
